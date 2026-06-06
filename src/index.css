@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Darynne — winter-forest portal portfolio
+   Design tokens (Tailwind v4 CSS-first @theme) + palette + keyframes
+---------------------------------------------------------------------------- */
+
+@theme {
+  /* Fonts */
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  /* Cool winter base */
+  --color-bg-deep: #0b1626;
+  --color-bg-frost: #e9f2fb;
+  --color-ice-blue: #bcd6f0;
+  --color-steel-blue: #5b7fa6;
+  --color-sky: #a9d2f5;
+  --color-snow: #f7fbff;
+
+  /* Warm focal portal glow ("light from another world") */
+  --color-portal-glow: #ffd9a0;
+  --color-portal-glow-2: #ff9e57;
+
+  /* Alt cool glow */
+  --color-accent-cool: #8ecbff;
+  --color-accent-magenta: #ff8fd0;
+
+  /* Motion */
+  --ease-portal: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Registered so it can be animated in keyframes */
+@property --glow-strength {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+:root {
+  color-scheme: dark;
+  /* Per-portal glow, overridable inline */
+  --glow: var(--color-portal-glow);
+  --glow-strength: 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-deep);
+  color: var(--color-snow);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Selection */
+::selection {
+  background: color-mix(in srgb, var(--color-portal-glow) 55%, transparent);
+  color: var(--color-bg-deep);
+}
+
+/* ----------------------------------------------------------------------------
+   Keyframes
+---------------------------------------------------------------------------- */
+
+/* Slow cinematic drift on the backdrop (Ken-Burns) */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+/* Light traveling along a portal frame */
+@keyframes border-beam {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Gentle pulse of the portal glow */
+@keyframes glow-breathe {
+  0%,
+  100% {
+    --glow-strength: 0.85;
+  }
+  50% {
+    --glow-strength: 1.15;
+  }
+}
+
+/* Title shimmer */
+@keyframes title-sheen {
+  0% {
+    background-position: -120% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* ----------------------------------------------------------------------------
+   Reduced motion backstop
+---------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
