@@ -70,13 +70,14 @@ export function portalReveal(reduced: boolean): Variants {
   if (reduced) {
     return { hidden: { opacity: 0 }, show: { opacity: 1 } }
   }
+  // Opacity + blur only — no transform, so it never fights the portal's static
+  // 3D pose or its positioning translate.
   return {
-    hidden: { opacity: 0, scale: 0.86, y: 18 },
+    hidden: { opacity: 0, filter: "blur(12px)" },
     show: {
       opacity: 1,
-      scale: 1,
-      y: 0,
-      transition: { duration: 0.9, ease: easePortal },
+      filter: "blur(0px)",
+      transition: { duration: 1.0, ease: easePortal },
     },
   }
 }

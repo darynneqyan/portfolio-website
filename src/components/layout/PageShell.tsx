@@ -1,21 +1,35 @@
 import { type CSSProperties, type ReactNode } from "react"
 import { motion } from "motion/react"
 import { PageMotion } from "@/components/transitions"
-import { BackToHome } from "./BackToHome"
+import { ThreadHeader } from "./ThreadHeader"
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion"
 import { revealUp } from "@/lib/motion"
-import blurBg from "@/assets/backdrop/winter-forest-960.jpg"
+import blurBg from "@/assets/backdrop/website-backdrop.jpeg"
 
-interface PageShellProps {
-  tag: string
-  title: string
+export interface PageShellProps {
+  tag?: string
+  title?: string
   /** Accent/glow color theming the page (matches the portal it came from). */
   glow: string
   intro?: string
+  /** Gap between the tag overline and the title (Tailwind margin-top class). */
+  titleGap?: string
+  /** Override the back chip target/label (default: home / "Back to portals"). */
+  backTo?: string
+  backLabel?: string
   children: ReactNode
 }
 
-export function PageShell({ tag, title, glow, intro, children }: PageShellProps) {
+export function PageShell({
+  tag,
+  title,
+  glow,
+  intro,
+  titleGap = "mt-10",
+  backTo,
+  backLabel,
+  children,
+}: PageShellProps) {
   const reduced = usePrefersReducedMotion()
 
   return (
@@ -50,30 +64,35 @@ export function PageShell({ tag, title, glow, intro, children }: PageShellProps)
         />
         <div className="bg-grain pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" />
 
-        <div className="relative z-10 mx-auto w-full max-w-5xl px-6 py-8 sm:px-10">
-          <header className="flex items-center justify-between gap-4">
-            <BackToHome />
-            <span className="font-display text-sm italic text-[var(--color-snow)]/55">Darynne</span>
-          </header>
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-8 sm:px-8">
+          <ThreadHeader to={backTo} label={backLabel} />
 
-          <motion.div
-            variants={revealUp(reduced)}
-            initial="hidden"
-            animate="show"
-            className="mt-16 sm:mt-24"
-          >
-            <p className="font-body text-xs uppercase tracking-[0.36em] text-[var(--glow)]">{tag}</p>
-            <h1 className="mt-3 font-display text-[clamp(2.6rem,8vw,5.5rem)] font-light leading-[0.95] text-[var(--color-snow)]">
-              {title}
-            </h1>
-            {intro && (
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--color-snow)]/75">
-                {intro}
-              </p>
-            )}
-          </motion.div>
+          {(tag || title || intro) && (
+            <motion.div
+              variants={revealUp(reduced)}
+              initial="hidden"
+              animate="show"
+              className="mt-10 sm:mt-16"
+            >
+              {tag && (
+                <p className="font-body text-xs uppercase tracking-[0.36em] text-[var(--glow)]">{tag}</p>
+              )}
+              {title && (
+                <div className={titleGap}>
+                  <h1 className="font-display text-[clamp(2.6rem,8vw,5.5rem)] font-light leading-[0.95] text-[var(--color-snow)]">
+                    {title}
+                  </h1>
+                </div>
+              )}
+              {intro && (
+                <p className="mt-5 w-full text-lg leading-relaxed text-[var(--color-snow)]/75">
+                  {intro}
+                </p>
+              )}
+            </motion.div>
+          )}
 
-          <div className="mt-14 pb-24">{children}</div>
+          <div className="mt-10 pb-24">{children}</div>
         </div>
       </div>
     </PageMotion>

@@ -2,12 +2,19 @@ import { type PointerEvent } from "react"
 import { Link } from "react-router-dom"
 import { usePortalTransition } from "@/lib/portal-transition"
 
-/** Glowing back chip that returns to the portal home. */
-export function BackToHome() {
+interface BackToHomeProps {
+  /** Destination route (default: home). */
+  to?: string
+  /** Chip label (default: "Back to portals"). */
+  label?: string
+}
+
+/** Glowing back chip. Defaults to returning to the portal home. */
+export function BackToHome({ to = "/", label = "Back to portals" }: BackToHomeProps = {}) {
   const { setOriginFromRect } = usePortalTransition()
   return (
     <Link
-      to="/"
+      to={to}
       onClick={(e: PointerEvent<HTMLAnchorElement>) =>
         setOriginFromRect(e.currentTarget.getBoundingClientRect())
       }
@@ -31,7 +38,7 @@ export function BackToHome() {
           strokeLinejoin="round"
         />
       </svg>
-      Back to portals
+      {label}
     </Link>
   )
 }

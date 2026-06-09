@@ -1,0 +1,54 @@
+<svg width="1680" height="948" viewBox="0 0 1680 948" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="ribbonGlow" x="-40" y="190" width="1640" height="260" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.72 0 0 0 0 0.84 0 0 0 0 0.87 0 0 0 0.72 0"/>
+      <feBlend in="SourceGraphic" mode="screen"/>
+    </filter>
+    <filter id="softShadow" x="-40" y="190" width="1640" height="260" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="2" flood-color="#9fb8bd" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#softShadow)">
+    <path
+      d="M22 293 C36 285 50 269 62 250 C70 239 82 234 89 240 C96 247 91 262 76 277 C54 299 31 306 22 293 C68 318 169 315 306 298 C435 282 584 262 698 275 C762 282 806 303 831 333 C862 371 821 400 760 388 C709 378 671 351 672 325 C673 301 706 291 749 307 C790 322 829 356 870 373 C914 392 961 394 1009 381 C1076 363 1030 303 965 311 C929 315 894 337 860 363 C823 391 784 400 740 387 C704 377 667 354 664 331 C660 294 711 276 770 295 C814 309 846 344 883 365 C939 398 1026 391 1134 353 C1236 317 1323 291 1438 289"
+      stroke="white"
+      stroke-opacity="0.44"
+      stroke-width="4.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      filter="url(#ribbonGlow)"
+    />
+    <path
+      d="M22 293 C36 285 50 269 62 250 C70 239 82 234 89 240 C96 247 91 262 76 277 C54 299 31 306 22 293 C68 318 169 315 306 298 C435 282 584 262 698 275 C762 282 806 303 831 333 C862 371 821 400 760 388 C709 378 671 351 672 325 C673 301 706 291 749 307 C790 322 829 356 870 373 C914 392 961 394 1009 381 C1076 363 1030 303 965 311 C929 315 894 337 860 363 C823 391 784 400 740 387 C704 377 667 354 664 331 C660 294 711 276 770 295 C814 309 846 344 883 365 C939 398 1026 391 1134 353 C1236 317 1323 291 1438 289"
+      stroke="#d9edf0"
+      stroke-opacity="0.78"
+      stroke-width="1.35"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M24 291 C79 313 179 307 307 293 C438 278 584 260 698 272 C767 279 813 302 837 334 C866 373 824 405 759 392 C710 382 668 356 665 329 C662 296 710 282 755 301 C799 319 826 354 867 372 C912 393 966 389 1012 376 C1069 360 1029 315 969 321 C929 325 895 348 858 373 C819 399 782 404 741 393 C701 382 665 355 660 331 C653 296 704 273 772 291 C818 303 849 340 887 361 C943 392 1027 386 1131 349 C1236 311 1324 286 1438 286"
+      stroke="white"
+      stroke-opacity="0.24"
+      stroke-width="1.1"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <g opacity="0.72" filter="url(#ribbonGlow)">
+    <circle cx="1445" cy="289" r="3.4" fill="white"/>
+    <circle cx="1454" cy="289" r="3.1" fill="white"/>
+    <circle cx="1463" cy="289" r="2.8" fill="white"/>
+    <circle cx="1473" cy="289" r="2.6" fill="white"/>
+    <circle cx="1483" cy="289" r="2.4" fill="white"/>
+    <circle cx="1494" cy="289" r="2.2" fill="white"/>
+    <circle cx="1505" cy="289" r="2" fill="white"/>
+    <circle cx="1516" cy="289" r="1.9" fill="white"/>
+    <circle cx="1528" cy="289" r="1.8" fill="white"/>
+    <circle cx="1540" cy="289" r="1.7" fill="white"/>
+    <circle cx="1552" cy="289" r="1.6" fill="white"/>
+  </g>
+</svg>

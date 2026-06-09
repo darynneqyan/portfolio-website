@@ -9,10 +9,16 @@ export interface TechProject {
 
 export interface CreativeProject {
   title: string
+  /** Optional secondary line shown under the title (overrides medium·year). */
+  subtitle?: string
   medium: string
   year: string
   /** CSS gradient stand-in for cover art until real images are added. */
   cover: string
+  /** Real cover image (thumbnail). When present, replaces the gradient. */
+  image?: string
+  /** If set, the card links to this detail route. */
+  href?: string
 }
 
 export const TECH_PROJECTS: TechProject[] = [
@@ -52,41 +58,36 @@ export const TECH_PROJECTS: TechProject[] = [
   },
 ]
 
+import helloWorldThumb from "@/assets/projects/hello-world-thumb.jpg"
+import storyThumb from "@/assets/projects/story/cover-thumb.jpg"
+import hoodiesThumb from "@/assets/projects/hoodies/thumb.jpg"
+
 export const CREATIVE_PROJECTS: CreativeProject[] = [
   {
-    title: "Solstice",
-    medium: "Identity & art direction",
+    title: "Hello World",
+    subtitle: "Infographic: The inner workings of a computer",
+    medium: "Data Design",
+    year: "May 2025",
+    cover: "radial-gradient(120% 120% at 30% 0%, #6a8cff, #a45cff 55%, #2b2350)",
+    image: helloWorldThumb,
+    href: "/projects/creative/hello-world",
+  },
+  {
+    title: "Between Worlds",
+    subtitle: "Narrative: the liminal space between 2 worlds",
+    medium: "Illustrated story",
     year: "2025",
-    cover: "radial-gradient(120% 120% at 20% 10%, #ffd2ef, #ff8fd0 40%, #a45cff 80%, #2b2350)",
+    cover: "linear-gradient(160deg, #d7c19a, #8a93b8 55%, #2b2f4a)",
+    image: storyThumb,
+    href: "/projects/creative/story",
   },
   {
-    title: "Whiteout",
-    medium: "Editorial photography",
-    year: "2024",
-    cover: "linear-gradient(160deg, #e9f2fb, #bcd6f0 50%, #5b7fa6)",
-  },
-  {
-    title: "Emberfield",
-    medium: "Motion & type",
-    year: "2024",
-    cover: "radial-gradient(120% 100% at 50% 110%, #ffcf86, #ff9e57 40%, #b65b8e 75%, #2a3a63)",
-  },
-  {
-    title: "Tidewater",
-    medium: "Brand system",
-    year: "2023",
-    cover: "linear-gradient(160deg, #0a2a4a, #2fa6d6 70%, #c9f1ff)",
-  },
-  {
-    title: "Lantern",
-    medium: "Packaging & print",
-    year: "2023",
-    cover: "radial-gradient(110% 110% at 70% 20%, #fff0c2, #ffb86b 45%, #8e4b6e 85%, #221a33)",
-  },
-  {
-    title: "Mirage",
-    medium: "Web & interaction",
-    year: "2022",
-    cover: "linear-gradient(150deg, #a45cff, #6a8cff 55%, #8ecbff)",
+    title: "Portal Hoodies",
+    subtitle: "Apparel: Visual Frontiers S'26 Class Hoodies",
+    medium: "Apparel design",
+    year: "2025",
+    cover: "linear-gradient(160deg, #d28cff, #6a8cff 55%, #14132b)",
+    image: hoodiesThumb,
+    href: "/projects/creative/hoodies",
   },
 ]

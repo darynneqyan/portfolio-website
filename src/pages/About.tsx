@@ -15,7 +15,7 @@ export default function About() {
       tag="Who I am"
       title="About"
       glow="#ffd9a0"
-      intro="I make things that feel like a held breath in cold air — precise, quiet, and a little bit magic. My work lives where design sensibility meets engineering rigor."
+      intro="Hi! I'm Darynne. I make things that feel like a held breath in cold air — precise, quiet, and a little bit magic. My work lives where design sensibility meets engineering rigor."
     >
       <div className="grid gap-12 md:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6 text-lg leading-relaxed text-[var(--color-snow)]/80">
